@@ -52,13 +52,13 @@ rizwan = Player("P978", "Mohammad rizwan", "Rawal pindis", "WK", 10.5)
 shahdab = Player("P034", "Shahdab Khan", "Islamabad United", "AR", 10.5)
 fakhar = Player("P067", "Fakhar Zaman", "Lahore Qalandars", "BAT", 10.5)
 abrar = Player("P934", "Abrar Ahmed", "Quetta Gladiators", "BOWL", 10.5)
-shahid = Player("P937", "Shahid Afridi", "Lahori Qalandars", "BOWL", 10.5)
-wasim= Player("P056", "Wasim Akram", "Islamabad United", "BAT", 10.5)
-shoaib= Player("P874", "Shoaib Akhtar", "Rawal Pindis", "WK", 10.5)
-Imran = Player("P454", "Imran Khan", "Peshawar Zalmi", "AR", 10.5)
-virat= Player("P093", "Virat Kohli", "Quetta Gladiators", "WK", 10.5)
+shahid = Player("P937", "Shahid Afridi", "Lahori Qalandars", "AR", 10.5)
+wasim= Player("P056", "Wasim Akram", "Islamabad United", "BOWL", 10.5)
+shoaib= Player("P874", "Shoaib Akhtar", "Rawal Pindis", "BOWL", 10.5)
+yousuf = Player("P454", "Mohammad Yousuf", "Multans Sultans", "BAT", 10.5)
+virat= Player("P093", "Virat Kohli", "Quetta Gladiators", "BAT", 10.5)
 
-for player in [babar, shaheen, rizwan, shahdab, fakhar, abrar, shahid, wasim, shoaib, Imran, virat]:
+for player in [babar, shaheen, rizwan, shahdab, fakhar, abrar, shahid, wasim, shoaib, yousuf, virat]:
     print(player)
 
 
@@ -70,10 +70,8 @@ team.add_player(shahdab)
 team.add_player(fakhar)
 team.add_player(abrar)
 team.add_player(shahid)
-team.add_player(wasim)
-team.add_player(shoaib)
-team.add_player(Imran)
-team.add_player(virat)
+# team.add_player(wasim)
+# team.add_player(shoaib)
 
 team.set_captain(babar, shaheen)
 
