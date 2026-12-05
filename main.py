@@ -62,7 +62,7 @@ for player in [babar, shaheen, rizwan, shahdab, fakhar, abrar, shahid, wasim, sh
     print(player)
 
 
-team = FantasyTeam("ThunderXI", "Sashaa")
+team = FantasyTeam("ThunderXI", "pranjal")
 team.add_player(babar)
 team.add_player(shaheen)
 team.add_player(rizwan)
@@ -70,11 +70,12 @@ team.add_player(shahdab)
 team.add_player(fakhar)
 team.add_player(abrar)
 team.add_player(shahid)
-# team.add_player(wasim)
-# team.add_player(shoaib)
+team.add_player(wasim)
+team.add_player(shoaib)
 
 team.set_captain(babar, shaheen)
 
 print(team)
 print("Roles:", team.count_by_role())
 print("Captain:", team.captain)
+print("Vice-captain:", team.vice_captain)
