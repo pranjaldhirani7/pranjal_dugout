@@ -1,1 +1,0 @@
-"""Print a team's players, cost and captains."""

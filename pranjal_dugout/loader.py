@@ -29,3 +29,4 @@ def load_teams(path, players):
         for row in csv.DictReader(f):
             team = team_from_row(row, players)
             yield team        
+            
