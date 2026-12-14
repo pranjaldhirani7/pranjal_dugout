@@ -78,7 +78,6 @@ Week 4 made the project defensible and reviewable:
 - `dugout/twist.py` implements the auto-pick: best legal XI by points per
   credit, exposed through `GET /teams/{id}/suggest`
 - `AI_NOTES.md` records where AI was used and what changed afterwards
-- `README_TEMPLATE.md` is the given Week 4 template
 
 The auto-pick selects eleven legal players for 85.0 credits and scores 2734.0
 against the registered team's 1359.5 baseline. The two twist tests prove the XI
@@ -89,8 +88,6 @@ passes the league checker and beats the hand-picked Week 1 team.
 ```text
 pranjal_dugout/
 ├── README.md                     this teacher-facing overview
-├── README_TEMPLATE.md            given Week 4 template
-├── TODO.md                       deliverable checklist
 ├── AI_NOTES.md                   AI usage record
 ├── requirements.txt              pinned dependencies
 ├── .gitignore                    caches, venvs and generated outputs
@@ -198,7 +195,7 @@ The original chronological weekly commits are preserved, ending with
 `Complete Week 1 Advanced Python deliverables`, `Complete Week 2 Advanced
 Python deliverables`, `Complete Week 3 Advanced Python deliverables` and
 `Complete Week 4 Advanced Python deliverables`. Tag `v1.0` marks the completed
-submission; this cleanup adds one later commit and does not rewrite history.
+submission; later cleanup commits are added without rewriting history.
 
 Known gap: a classmate has not yet opened and signed the stranger-test issue on
 this repository. Everything else has been run from a fresh clone at tag `v1.0`.
