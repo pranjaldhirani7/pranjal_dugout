@@ -3,4 +3,5 @@
 .venv/
 .vscode/
 tempCodeRunnerFile.py
-
+.pytest_cache/
+data/teams.json
