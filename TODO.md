@@ -12,38 +12,45 @@ Repository: `pranjal_dugout` · Branch: `main` · Student: Pranjal Dhirani
 
 - [x] Read slides and instructions
 - [x] Extract deliverables
-- [ ] Complete all required exercises
-- [ ] Implement required Python programs
-- [ ] Test all code
-- [ ] Review deliverables
-- [ ] Commit Week 1
+- [x] Complete all required exercises
+- [x] Implement required Python programs
+- [x] Test all code (`python main.py`; 37/37 ad-hoc verification checks pass)
+- [x] Review deliverables
+- [x] Commit Week 1
 - [ ] Push Week 1
+
+Verified: 142 players (WK 15, BAT 47, AR 22, BOWL 58); six class teams give
+2 legal / 4 illegal; with two added teams the summary is 2 legal / 6 illegal
+out of 8; `Dominators` (pranjal) is LEGAL at 99.5 credits with 0.5 left.
+
+Note: the brief asks for commits on at least two different days. All work was
+performed in one session, so no commit dates were fabricated.
 
 ### Week 1 detailed checklist
 
 Part A - base from class
 
-- [ ] `dugout/models.py`: `Player` (`from_row`, `__str__`), `FantasyTeam` (`add_player`, `total_credits`, `count_by_role`, `count_by_franchise`, `set_captain`, `check_rules`, `__str__`), `League` (`add_team`, `find_team`, `legal_teams`, `rank_teams`)
-- [ ] `dugout/rules.py`: `TEAM_SIZE`, `MAX_CREDITS`, `MAX_FROM_ONE_FRANCHISE`, `ROLE_LIMITS` and five `check_*` functions returning lists of messages
-- [ ] `dugout/loader.py`: `load_players`, `team_from_row`, `load_team`, `load_teams`
-- [ ] `main.py`: `show_pool`, `show_team`, `main()` checking all sample teams
-- [ ] Data moved to repository-root `data/` (players, my_team, sample_teams)
+- [x] `dugout/models.py`: `Player` (`from_row`, `__str__`), `FantasyTeam` (`add_player`, `total_credits`, `count_by_role`, `count_by_franchise`, `set_captain`, `check_rules`, `__str__`), `League` (`add_team`, `find_team`, `legal_teams`, `rank_teams`)
+- [x] `dugout/rules.py`: `TEAM_SIZE`, `MAX_CREDITS`, `MAX_FROM_ONE_FRANCHISE`, `ROLE_LIMITS` and five `check_*` functions returning lists of messages
+- [x] `dugout/loader.py`: `load_players`, `team_from_row`, `load_team`, `load_teams`
+- [x] `main.py`: `show_pool`, `show_team`, `main()` checking all sample teams
+- [x] Data moved to repository-root `data/` (players, my_team, sample_teams)
 
 Part B - own work
 
-- [ ] B1 `check_no_duplicates(team)` in `rules.py`, called by `check_rules()`
-- [ ] B2 two new sample teams (duplicate-player team + one other rule), new owners, reported correctly
-- [ ] B3 own XI (`Dominators`, owner `pranjal`) loaded from `data/my_team.csv`, printed with `show_team`, `Credits left: X` and `LEGAL`/problems
-- [ ] B4 league table of all teams + own team, cheapest first, with name, owner, credits and verdict
+- [x] B1 `check_no_duplicates(team)` in `rules.py`, called by `check_rules()`
+- [x] B2 two new sample teams (duplicate-player team + one other rule), new owners, reported correctly
+- [x] B3 own XI (`Dominators`, owner `pranjal`) loaded from `data/my_team.csv`, printed with `show_team`, `Credits left: X` and `LEGAL`/problems
+- [x] B4 league table of all teams + own team, cheapest first, with name, owner, credits and verdict
 
 Standards
 
-- [ ] Pool counts: 142 players; WK 15, BAT 47, AR 22, BOWL 58
-- [ ] Six class samples: 2 legal, 4 illegal; with two new teams: 2 legal, 6 illegal of 8
-- [ ] README.md: description, name, batch, run instructions, sample output
-- [ ] `.gitignore` excludes caches/venv
-- [ ] No player data hard-coded in code; limits defined once
-- [ ] Multiple descriptive commits; push after tests pass
+- [x] Pool counts: 142 players; WK 15, BAT 47, AR 22, BOWL 58
+- [x] Six class samples: 2 legal, 4 illegal; with two new teams: 2 legal, 6 illegal of 8
+- [x] README.md: description, name, batch, run instructions, sample output
+- [x] `.gitignore` excludes caches/venv
+- [x] No player data hard-coded in code; limits defined once
+- [x] Multiple descriptive commits; push after tests pass
 
 ## Week 2
 
