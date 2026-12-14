@@ -13,6 +13,7 @@ from dugout.models import FantasyTeam
 from dugout.points import team_match_points, team_season_points
 from dugout.rules import MAX_CREDITS
 from dugout.tally import player_roles
+from dugout.twist import suggest
 
 PLAYERS_CSV = "data/players.csv"
 TEAMS_JSON = "data/teams.json"
@@ -195,3 +196,29 @@ def get_team_points(team_id: int):
         "per_match": scored["per_match"],
         "players": latest["players"],
     }
+
+
+@app.get("/teams/{team_id}/suggest")
+def suggest_team(team_id: int):
+    """Return the auto-pick twist for one registered team.
+
+    The suggestion is the same legal XI regardless of which team is asked for;
+    the registered team is included only as the baseline to beat.
+    """
+
+    if team_id not in teams:
+        raise HTTPException(
+            status_code=404, detail=f"No team registered with id {team_id}"
+        )
+
+    registered = teams[team_id]
+    baseline_points = team_season_points(registered, SEASON, ROLES)["total"]
+    answer = suggest(players, SEASON, ROLES)
+    answer["team_id"] = team_id
+    answer["registered_team"] = {
+        "team_name": registered.team_name,
+        "owner": registered.owner,
+        "total_points": baseline_points,
+    }
+    answer["improvement"] = round(answer["season_points"] - baseline_points, 1)
+    return answer
