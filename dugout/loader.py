@@ -1,8 +1,9 @@
-"""Functions that read players and teams from CSV files."""
+"""Functions that read players and teams from CSV and JSON files."""
 
 import csv
+import json
 
-from dugout.models import FantasyTeam, Player
+from dugout.models import FantasyTeam, Player, find_player
 
 
 def load_players(path):
@@ -22,16 +23,19 @@ def load_players(path):
 def team_from_row(row, players):
     """Return a FantasyTeam built from one row (a dict) of a teams CSV file.
 
-    The CSV stores player ids such as "P012;P089", so we use the players
-    dict to turn each id back into a real Player object.
+    The CSV stores player ids such as "P012;P089", so we use find_player
+    with the players dict to turn each id back into a real Player object.
     """
 
     team = FantasyTeam(row["team_name"], row["owner"])
 
     for player_id in row["players"].split(";"):
-        team.add_player(players[player_id.strip()])
+        team.add_player(find_player(players, player_id.strip()))
 
-    team.set_captain(players[row["captain"]], players[row["vice_captain"]])
+    team.set_captain(
+        find_player(players, row["captain"]),
+        find_player(players, row["vice_captain"]),
+    )
 
     return team
 
@@ -56,3 +60,33 @@ def load_teams(path, players):
             teams.append(team_from_row(row, players))
 
     return teams
+
+
+def read_team_rows(path):
+    """Return the raw rows of a teams CSV file, without building any teams."""
+
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def read_team_entries(path):
+    """Return the raw entries of a teams JSON file, without building any teams."""
+
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_teams_json(path, teams):
+    """Write a list of FantasyTeams to a JSON file."""
+
+    data = [team.to_dict() for team in teams]
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
+def load_teams_json(path, players):
+    """Return a list of FantasyTeams read from a JSON file."""
+
+    with open(path, encoding="utf-8") as f:
+        data = json.load(f)
+    return [FantasyTeam.from_dict(entry, players) for entry in data]
