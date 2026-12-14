@@ -1,5 +1,6 @@
 """Core data classes for Dugout: Player, FantasyTeam and League."""
 
+from dugout.errors import InvalidTeamError, PlayerNotFoundError
 from dugout.rules import (
     check_budget,
     check_captains,
@@ -9,6 +10,14 @@ from dugout.rules import (
     check_roles,
     MAX_CREDITS,
 )
+
+
+def find_player(players, player_id):
+    """Return the Player with this id, or raise PlayerNotFoundError."""
+
+    if player_id not in players:
+        raise PlayerNotFoundError(player_id)
+    return players[player_id]
 
 
 class Player:
@@ -32,6 +41,17 @@ class Player:
             row["role"],
             float(row["credits"]),  # CSV values are text, so convert to a number
         )
+
+    def to_dict(self):
+        """Return this player as a dict, ready to be turned into JSON."""
+
+        return {
+            "player_id": self.player_id,
+            "name": self.name,
+            "franchise": self.franchise,
+            "role": self.role,
+            "credits": self.credits,
+        }
 
     def __str__(self):
         return f"{self.name} ({self.franchise}, {self.role}, {self.credits} cr)"
@@ -103,6 +123,46 @@ class FantasyTeam:
         errors.extend(check_captains(self))
         errors.extend(check_no_duplicates(self))
         return errors
+
+    def validate(self):
+        """Raise InvalidTeamError if the team breaks any rule."""
+
+        problems = self.check_rules()
+        if problems:
+            raise InvalidTeamError(self.team_name, problems)
+
+    def to_dict(self):
+        """Return this team as a dict of plain values, ready to save as JSON.
+
+        Only player ids are saved: names, roles and credits already live in
+        players.csv, so there is a single source of truth for each fact.
+        """
+
+        return {
+            "team_name": self.team_name,
+            "owner": self.owner,
+            "player_ids": [player.player_id for player in self.players],
+            "captain": self.captain.player_id if self.captain else None,
+            "vice_captain": self.vice_captain.player_id if self.vice_captain else None,
+        }
+
+    @classmethod
+    def from_dict(cls, data, players):
+        """Build a FantasyTeam from a dict such as to_dict() produces."""
+
+        team = cls(data["team_name"], data["owner"])
+        for player_id in data["player_ids"]:
+            team.add_player(find_player(players, player_id))
+
+        # .get() returns None for a team saved without captains
+        captain_id = data.get("captain")
+        vice_captain_id = data.get("vice_captain")
+        if captain_id and vice_captain_id:
+            team.set_captain(
+                find_player(players, captain_id),
+                find_player(players, vice_captain_id),
+            )
+        return team
 
     def most_expensive(self):
         """Return the player with the highest credits, or None for an empty team."""
