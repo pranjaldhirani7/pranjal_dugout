@@ -60,8 +60,8 @@ Standards
 - [x] Implement required Python programs
 - [x] Test all code (48/48 ad-hoc checks; python main.py and python match_report.py both exit 0)
 - [x] Review deliverables
-- [x] Commit Week 2 (in progress)
-- [ ] Push Week 2
+- [x] Commit Week 2
+- [x] Pushed Week 2 after fresh-clone checks and screenshot
 
 ### Week 2 detailed checklist
 
@@ -79,7 +79,7 @@ Part B
 
 - [x] B1 own endpoint (choose `GET /franchises` with counts), visible in `/docs`
 - [x] B2 two invented illegal teams with exact API replies in `my_bad_teams.md`
-- [ ] B3 screenshot of /docs showing own endpoint (capture from fresh clone)
+- [x] B3 screenshot of /docs showing own endpoint (captured from a fresh clone; docs/week2_docs.png)
 - [x] B4 README setup section: venv, `pip install -r requirements.txt`, `uvicorn dugout.api:app`
 - [x] `requirements.txt`; `.gitignore` includes `.venv/` and `data/teams.json`
 
