@@ -110,28 +110,28 @@ Part B
 
 - [x] Read slides and instructions
 - [x] Extract deliverables
-- [ ] Complete all required exercises
-- [ ] Implement required Python programs
-- [ ] Test all code
-- [ ] Review deliverables
-- [ ] Commit Week 4
-- [ ] Push Week 4
+- [x] Complete all required exercises
+- [x] Implement required Python programs
+- [x] Test all code
+- [x] Review deliverables
+- [x] Commit Week 4
+- [x] Push Week 4
 
 ### Week 4 detailed checklist
 
-- [ ] `tests/conftest.py` fixtures provided; 29 named tests with docstrings and real assertions
-- [ ] `python check_tests.py`: every injected break caught
-- [ ] `dugout/twist.py`: auto-pick best legal XI by points per credit; two tests prove it
-- [ ] Twist visible through API (`/teams/{id}/suggest`)
-- [ ] `README.md` written from the seven-section template, runnable by a stranger
-- [ ] `AI_NOTES.md`: one line per AI use with what was changed afterwards
-- [ ] Clean repo: no venv, caches or generated `data/teams.json`
-- [ ] Full test-run and fresh-clone verification
-- [ ] Tag `v1.0` and push tags
+- [x] `tests/conftest.py` fixtures provided; 29 named tests with docstrings and real assertions
+- [x] `python check_tests.py`: every injected break caught
+- [x] `dugout/twist.py`: auto-pick best legal XI by points per credit; two tests prove it
+- [x] Twist visible through API (`/teams/{id}/suggest`)
+- [x] `README.md` written from the seven-section template, runnable by a stranger
+- [x] `AI_NOTES.md`: one line per AI use with what was changed afterwards
+- [x] Clean repo: no venv, caches or generated `data/teams.json`
+- [x] Full test-run and fresh-clone verification
+- [x] Tag `v1.0` and push tags
 
 ## Final verification
 
-- [ ] Run all checks for Weeks 1-4
-- [ ] Verify working tree and four weekly pushes
-- [ ] Confirm commits and tag on the intended GitHub branch
-- [ ] Final report to student
+- [x] Run all checks for Weeks 1-4
+- [x] Verify working tree and four weekly pushes
+- [x] Confirm commits and tag on the intended GitHub branch
+- [x] Final report to student
