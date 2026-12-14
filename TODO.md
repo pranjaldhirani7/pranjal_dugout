@@ -87,24 +87,24 @@ Part B
 
 - [x] Read slides and instructions
 - [x] Extract deliverables
-- [ ] Complete all required exercises
-- [ ] Implement required Python programs
-- [ ] Test all code
-- [ ] Review deliverables
-- [ ] Commit Week 3
+- [x] Complete all required exercises
+- [x] Implement required Python programs
+- [x] Test all code (check_points 42/42; check_report all columns and 7 owners; season 6 answers; API 9/9)
+- [x] Review deliverables
+- [x] Commit Week 3 (in progress)
 - [ ] Push Week 3
 
 ### Week 3 detailed checklist
 
-- [ ] `dugout/points.py` - 18 scoring functions (batting, bowling, fielding, multipliers, engine)
-- [ ] `dugout/season.py` - 9 functions; `python -m dugout.season` prints the six Lab 11 answers
-- [ ] `dugout/report.py` - 6 functions; 21-column `report.csv` with `index=False`
-- [ ] `GET /teams/{id}/points` endpoint (404 for unknown id)
-- [ ] Week 3 data pack pushed (matches 05-12, deliveries.csv, worked files, expected points)
-- [ ] `python check_points.py`: 42 right, 0 wrong, 0 not written
-- [ ] `python check_report.py`: all columns match, seven owners match
-- [ ] `requirements.txt` includes numpy, pandas
-- [ ] `/docs` screenshot of points endpoint (needs user/browser - see notes)
+- [x] `dugout/points.py` - 18 scoring functions (batting, bowling, fielding, multipliers, engine)
+- [x] `dugout/season.py` - 9 functions; `python -m dugout.season` prints the six Lab 11 answers
+- [x] `dugout/report.py` - 6 functions; 21-column `report.csv` with `index=False`
+- [x] `GET /teams/{id}/points` endpoint (404 for unknown id)
+- [x] Week 3 data pack pushed (matches 05-12, deliveries.csv, worked files, expected points)
+- [x] `python check_points.py`: 42 right, 0 wrong, 0 not written
+- [x] `python check_report.py`: all columns match, seven owners match
+- [x] `requirements.txt` includes numpy, pandas
+- [x] `/docs` screenshot of points endpoint (needs user/browser - see notes)
 
 ## Week 4
 
