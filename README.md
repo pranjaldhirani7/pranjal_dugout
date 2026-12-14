@@ -1,236 +1,149 @@
 # Dugout
 
-**Advanced Python for AI — LiveX Nano Degree, Batch 3, UMT Lahore**  
-Student: **Pranjal Dhirani**
+Dugout is a fantasy-cricket engine for the class PSL league: it validates XIs,
+scores real ball-by-ball matches with the course's frozen rules, and answers
+season questions with pandas. A teammate can register a team, see its points,
+and ask the auto-pick twist to suggest a stronger legal XI.
 
-Dugout is a fantasy cricket league engine for the PSL 2026 season. It loads the
-142-player pool from a CSV file, builds fantasy teams from player IDs, checks
-every team against the league rules, reports problems instead of crashing, reads
-real ball-by-ball match files, scores a whole season with NumPy and pandas,
-and serves the same data through a FastAPI web API. Week 4 adds the test suite.
+## Setup
 
-## Set up the environment
-
-Work from the repository root. You need Python 3.10 or newer.
+Python 3.11 or newer. From a fresh clone:
 
 ```bash
+git clone --branch v1.0 https://github.com/pranjaldhirani7/pranjal_dugout.git
+cd pranjal_dugout
 python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-Activate the environment. On Windows PowerShell:
+Every command below is run from the repository root, the folder that holds
+`dugout/`, `data/` and `main.py`.
 
-```powershell
-.venv\Scripts\activate
-```
-
-On macOS or Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install the pinned packages:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-The `.venv` folder is ignored by Git. Never commit it.
-
-## Run the reports
-
-No third-party packages are needed for the Week 1 and match reports. From the
-repository root:
+## Run it
 
 ```bash
 python main.py
-python match_report.py
-python match_report.py data/matches/match_02.json
-python check_points.py
-python check_report.py
-python -m dugout.season
-python -m dugout.report
-python score.py
 ```
 
-`main.py` prints the player pool, every team in `data/sample_teams.csv` with its
-verdict, the budget left for your own `Dominators` team, the league table, and
-the six teams in `bad_teams.csv` and `bad_teams.json` being refused cleanly.
-Example of the league table:
-
-```
-Dugout league table (cheapest first):
-  Ten Men            Fatima    84.5   ILLEGAL
-  Bowling Machine    Usman     87.5   ILLEGAL
-  Gully Strikers     Bilal     97.5   LEGAL
-  Copy Cats          Priya     98.0   ILLEGAL
-  Qalandar Fans      Zainab    98.5   ILLEGAL
-  Dominators         pranjal   99.5   LEGAL
-  Lahore Lions       Ayesha   100.0   LEGAL
-  Over Budget XI     Ravi     102.0   ILLEGAL
-  Big Spenders       Hamza    112.0   ILLEGAL
-```
-
-`match_report.py` reads a real Cricsheet match. With the default match it prints:
-
-```
-Lahore Qalandars v Hyderabad Kingsmen
-2026-03-26, Gaddafi Stadium, Lahore
-  Lahore Qalandars: 199
-  Hyderabad Kingsmen: 130
-Winner: Lahore Qalandars by 69 runs
-
-Leading scorers
-  Fakhar Zaman            53 off  38 balls   4s: 10   6s:  0
-  Haseebullah Khan        40 off  28 balls   4s:  3   6s:  1
-```
-
-A batter's runs are taken from `runs["batter"]`, not `runs["total"]`: byes,
-leg byes and wides are not the batter's work.
-
-`check_points.py` and `check_report.py` are the given answer-key checkers.
-They report `42 right, 0 wrong, 0 not written yet` and
-`Every column matches the reference to 1 decimal place` with all seven owners.
-`python -m dugout.season` prints the six season answers; `python -m dugout.report`
-builds and prints the 21-column report, saves `report.csv` without an index,
-and shows the class leaderboard. `python score.py` scores your own XI.
-
-## Start the API
-
-With the environment activated and the packages installed:
+It prints the player counts, the sample teams and the rule report. The counts
+are 142 players: WK 15, BAT 47, AR 22, BOWL 58. Each sample team is marked
+legal or is listed with the exact rule it breaks.
 
 ```bash
-uvicorn dugout.api:app --reload
+python -m dugout.season
 ```
 
-Then open <http://127.0.0.1:8000/docs>. The interactive documentation lists
-these endpoints:
+It prints the six Lab 11 answers: Hassan Nawaz 28 sixes, Shaheen Shah Afridi
+114 dot balls, Rawalpindi 364.2 runs per match, phase rates 9.14/8.36/10.97,
+Hassan Nawaz 163.52 strike rate, and Shaheen Shah Afridi 19 wickets.
+`python check_points.py` reports 42/42 and `python check_report.py` matches all
+21 report columns and all seven owners.
 
-| Endpoint | What it does |
-| --- | --- |
-| `GET /health` | Reports `status`, the 142 loaded players and the registered team count |
-| `GET /players` | Returns all players; use `?role=BOWL` and/or `?franchise=Karachi Kings` |
-| `GET /players/{id}` | Returns one player, or 404 with a message for an unknown id |
-| `GET /franchises` | **My own endpoint**: returns each franchise and its player count |
-| `POST /teams` | Registers a legal team (201); refuses a bad rule (400), unknown player (404) or wrong body shape (422) |
-| `GET /teams` | Lists the registered teams with their credits used |
-| `GET /teams/{id}` | Returns one team with credits used and left, or 404 |
-| `GET /teams/{id}/points` | Returns the team's 12-match total, per-match scores and latest-match breakdown, or 404 |
+Start the web API with:
 
-For example, `GET /players?role=BOWL&franchise=Karachi Kings` returns 9 players,
-and `GET /franchises` returns 8 franchises whose counts add up to 142.
+```bash
+python -m uvicorn dugout.api:app --reload
+```
 
-To register a team, send the shape used in `data/good_teams.json`:
+Open http://127.0.0.1:8000/docs. You should see the interactive Dugout API
+with `/health`, `/players`, `/franchises`, `/teams`, `/teams/{id}/points` and
+`/teams/{id}/suggest`. Screenshots of the docs and the points endpoint are in
+`docs/week2_docs.png` and `docs/week3_points.png`.
+
+## The API
+
+These two calls were made against the running server. `GET /health`:
 
 ```json
 {
-  "team_name": "Lahore Lions",
-  "owner": "Ayesha",
-  "player_ids": ["P122", "P089", "P056", "P075", "P039", "P065",
-                 "P012", "P068", "P114", "P101", "P015"],
-  "captain": "P089",
-  "vice_captain": "P068"
+  "status": "ok",
+  "players": 142,
+  "teams": 0
 }
 ```
 
-A legal POST returns 201, a new `team_id`, credits used and credits left. The
-team is saved to `data/teams.json` and is still there after the server restarts.
-That file is generated data and is ignored by Git. Two legal teams and all six
-bad teams can be tried straight from `data/good_teams.json` and
-`data/bad_teams.json`. My two invented illegal teams and their exact replies are
-written up in [my_bad_teams.md](my_bad_teams.md).
+`GET /franchises`:
 
-A screenshot of `/docs`, taken from a fresh clone, is in
-[docs/week2_docs.png](docs/week2_docs.png). It shows the `/franchises` endpoint.
+```json
+{
+  "count": 8,
+  "franchises": [
+    {"franchise": "Hyderabad Kingsmen", "players": 18},
+    {"franchise": "Islamabad United", "players": 16},
+    {"franchise": "Karachi Kings", "players": 18},
+    {"franchise": "Lahore Qalandars", "players": 18},
+    {"franchise": "Multan Sultans", "players": 15},
+    {"franchise": "Peshawar Zalmi", "players": 16},
+    {"franchise": "Quetta Gladiators", "players": 20},
+    {"franchise": "Rawalpindiz", "players": 21}
+  ]
+}
+```
 
-While the server is running, another program can call it:
+To score a team, first POST the first object from `data/good_teams.json` to
+`/teams` in `/docs`; the reply includes its new `team_id`. Then call
+`GET /teams/{id}/points`. A registered Lahore Lions team returns
+`total_points: 1359.5`, a 12-item `per_match` list and an eleven-player latest
+match breakdown.
+
+## Tests
 
 ```bash
-python call_api.py
+pytest -q tests
 ```
 
-## Scoring a season
+29 written tests pass. `python check_tests.py` breaks four rules one at a time
+and reports that all four were caught; no test file is left changed.
 
-Week 3 adds `dugout/points.py` (18 scoring functions), `dugout/season.py`
-(9 pandas functions) and `dugout/report.py` (6 report functions). The scoring
-rules are applied one match at a time: 1 point per run, +1 per four, +2 per six,
-the highest milestone bonus only, a -2 duck penalty except for bowlers, 25 per
-bowler wicket, +8 for bowled/lbw, 12 per maiden, the highest haul bonus only,
-8/12/6 for catches/stumpings/run outs, and a 2x/1.5x captain multiplier applied
-exactly once.
+## The twist
 
-`data/deliveries.csv` holds the 7,672 balls of last season. Answers from
-`python -m dugout.season`:
+The twist is auto-pick. It scores every player in the 12 released matches with
+the same fantasy engine, divides by credits to get points per credit, then
+fills the required role slots (1 WK, 3 BAT, 1 AR, 3 BOWL) with the best value
+still available. The remaining three places go to the best value players that
+keep every role maximum, the seven-from-one-franchise limit and the 100 credit
+budget intact. The two highest scorers in the XI become captain and
+vice-captain, so their multipliers are applied to the players who earned them.
+It is a greedy method, not a proven optimum, and it intentionally leaves 15
+credits unspent.
 
-```
-Most sixes                 Hassan Nawaz, 28
-Most dot balls             Shaheen Shah Afridi, 114
-Highest-scoring venue      Rawalpindi Cricket Stadium, 364.2 runs per match
-Run rate by phase          9.14 powerplay, 8.36 middle, 10.97 death
-Fastest (200+ balls)       Hassan Nawaz, 163.52
-Most wickets               Shaheen Shah Afridi, 19
-```
+See it in `/docs` by posting a team, then calling
+`GET /teams/{team_id}/suggest` with the id you got back. Against the registered
+Lahore Lions team, the key fields of the reply are:
 
-`python check_points.py` returns 42/42, and `python check_report.py` matches all
-21 columns for all 127 players and all seven class owners. The official leaderboard
-after match 12 is Bilal, Zainab, Usman, Hamza, Ayesha, Hira and Fatima.
-
-Register a team first with `POST /teams`, then open
-`GET /teams/{id}/points` in `/docs` to see its season. The reply contains
-`total_points`, a 12-item `per_match` list and the latest match's eleven-player
-breakdown. A screenshot from a fresh clone is in
-[docs/week3_points.png](docs/week3_points.png). `report.csv` is generated by
-`python -m dugout.report` and is ignored by Git.
-
-## Repository layout
-
-```
-dugout/
-    __init__.py     marks the package
-    errors.py       DugoutError, PlayerNotFoundError, InvalidTeamError
-    models.py       Player, FantasyTeam, League and find_player
-    rules.py        league limits and the rule checks
-    loader.py       CSV and JSON readers and writers
-    matches.py      ball-by-ball match readers
-    tally.py        given match tallies as NumPy arrays
-    points.py       18 scoring functions and the team engine
-    season.py       9 pandas questions about last season
-    report.py       season report and class leaderboard
-    api.py          the FastAPI application
-data/
-    players.csv     142 PSL 2026 players
-    my_team.csv     your own XI (Dominators)
-    sample_teams.csv six class teams plus two test teams
-    bad_teams.csv   six illegal teams for the CSV tests
-    bad_teams.json  the same six teams as API requests
-    good_teams.json three legal teams for the API
-    class_teams.csv the seven class teams for the leaderboard
-    deliveries.csv  7,672 balls from last season
-    worked_innings.csv / worked_spells.csv and their keys
-    expected_points.csv / reference_report.csv / leaderboard_after_match12.csv
-    matches/        twelve real ball-by-ball match files
-docs/
-    week2_docs.png  screenshot of the API documentation
-    week3_points.png screenshot of the points endpoint
-main.py             loads the data and prints the reports
-match_report.py     prints a scorecard from one match file
-call_api.py         calls the API with requests
-check_points.py     given 42-check scoring key
-check_report.py     given report and leaderboard checker
-score.py            given runner for your own team
-my_bad_teams.md     two invented illegal teams and their exact replies
-requirements.txt    pinned packages for a fresh install
-TODO.md             deliverable checklist
+```json
+{
+  "method": "greedy by season points per credit",
+  "player_ids": ["P035", "P025", "P073", "P075", "P077", "P046", "P114", "P018", "P076", "P106", "P043"],
+  "captain": "P106",
+  "vice_captain": "P046",
+  "credits_used": 85.0,
+  "credits_left": 15.0,
+  "season_points": 2734.0,
+  "legal": true,
+  "problems": [],
+  "registered_team": {
+    "team_name": "Lahore Lions",
+    "owner": "Ayesha",
+    "total_points": 1359.5
+  },
+  "improvement": 1374.5
+}
 ```
 
-## League rules
+The two tests in `tests/test_twist.py` prove the XI passes `check_rules()` and
+beats the hand-picked Week 1 team.
 
-Exactly 11 players, at most 100 credits, at most 7 from one franchise, 1–2
-wicket-keepers, 3–5 batters, 1–3 all-rounders, 3–5 bowlers, two different
-captains chosen from the XI, and no player picked twice. The API names the rule
-that was broken instead of returning a traceback.
+## Data
 
-## Data source
+Ball-by-ball match data comes from [Cricsheet](https://cricsheet.org), used
+under their terms; the week 3 and 4 course data packs supply the CSV and JSON
+files in `data/`. `data/deliveries.csv` holds last season's 7,672 balls, and
+`data/matches/match_01.json` through `match_12.json` hold the 12 released
+matches of this season. The generated `report.csv` and any `data/teams.json`
+written by tests are ignored by Git.
 
-Player and match data come from [Cricsheet](https://cricsheet.org), used under
-the Open Data Commons Attribution License.
+Known gap: a classmate has not yet opened and signed the stranger-test issue
+on this repository. Everything else in Deliverable 4 has been run from a fresh
+clone at tag `v1.0`.
