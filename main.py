@@ -1,7 +1,15 @@
 """Dugout: load the PSL player pool and check which fantasy teams are legal."""
 
-from dugout.loader import load_players, load_team, load_teams
-from dugout.models import League
+from dugout.errors import InvalidTeamError, PlayerNotFoundError
+from dugout.loader import (
+    load_players,
+    load_team,
+    load_teams,
+    read_team_entries,
+    read_team_rows,
+    team_from_row,
+)
+from dugout.models import FantasyTeam, League
 from dugout.rules import MAX_CREDITS
 
 
@@ -46,6 +54,45 @@ def show_verdict(team):
     else:
         print("LEGAL")
     return errors
+
+
+def report(team_name, problems):
+    """Print one verdict. An empty list of problems means the team is legal."""
+
+    if not problems:
+        print(f"  {team_name}: LEGAL")
+        return
+    print(f"  {team_name}: REJECTED")
+    for problem in problems:
+        print(f"    - {problem}")
+
+
+def report_on_row(row, players):
+    """Build one team from a CSV row and say whether it is legal."""
+
+    try:
+        team = team_from_row(row, players)
+        team.validate()
+    except PlayerNotFoundError as error:
+        report(row["team_name"], [str(error)])
+    except InvalidTeamError as error:
+        report(error.team_name, error.problems)
+    else:
+        report(team.team_name, [])
+
+
+def report_on_entry(entry, players):
+    """The same check as report_on_row, for a team that arrived as JSON."""
+
+    try:
+        team = FantasyTeam.from_dict(entry, players)
+        team.validate()
+    except PlayerNotFoundError as error:
+        report(entry["team_name"], [str(error)])
+    except InvalidTeamError as error:
+        report(error.team_name, error.problems)
+    else:
+        report(team.team_name, [])
 
 
 def show_league_table(league):
@@ -96,6 +143,17 @@ def main():
         league.add_team(team)
     league.add_team(own_team)
     show_league_table(league)
+
+    # Week 2: the same rules, two different file formats, no crashes
+    print("\nThe six teams the league office could not accept (CSV)")
+    for row in read_team_rows("data/bad_teams.csv"):
+        report_on_row(row, players)
+
+    print("\nThe same six teams, as they arrive over the API (JSON)")
+    for entry in read_team_entries("data/bad_teams.json"):
+        report_on_entry(entry, players)
+
+    print("\nDone. Six teams were refused and the program did not crash.")
 
 
 # Only run when this file is executed directly, not when it is imported
