@@ -91,8 +91,8 @@ Part B
 - [x] Implement required Python programs
 - [x] Test all code (check_points 42/42; check_report all columns and 7 owners; season 6 answers; API 9/9)
 - [x] Review deliverables
-- [x] Commit Week 3 (in progress)
-- [ ] Push Week 3
+- [x] Commit Week 3
+- [x] Pushed Week 3 after fresh-clone checks and screenshot
 
 ### Week 3 detailed checklist
 
