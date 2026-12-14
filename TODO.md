@@ -17,7 +17,7 @@ Repository: `pranjal_dugout` · Branch: `main` · Student: Pranjal Dhirani
 - [x] Test all code (`python main.py`; 37/37 ad-hoc verification checks pass)
 - [x] Review deliverables
 - [x] Commit Week 1
-- [ ] Push Week 1
+- [x] Pushed Week 1 (eeb6837..8ad3c58; verified again from a fresh clone)
 
 Verified: 142 players (WK 15, BAT 47, AR 22, BOWL 58); six class teams give
 2 legal / 4 illegal; with two added teams the summary is 2 legal / 6 illegal
@@ -56,32 +56,32 @@ Standards
 
 - [x] Read slides and instructions
 - [x] Extract deliverables
-- [ ] Complete all required exercises
-- [ ] Implement required Python programs
-- [ ] Test all code
-- [ ] Review deliverables
-- [ ] Commit Week 2
+- [x] Complete all required exercises
+- [x] Implement required Python programs
+- [x] Test all code (48/48 ad-hoc checks; python main.py and python match_report.py both exit 0)
+- [x] Review deliverables
+- [x] Commit Week 2 (in progress)
 - [ ] Push Week 2
 
 ### Week 2 detailed checklist
 
 Part A
 
-- [ ] `dugout/errors.py`: `DugoutError`, `PlayerNotFoundError`, `InvalidTeamError`
-- [ ] `models.find_player`, `FantasyTeam.validate()`, JSON `to_dict`/`from_dict`
-- [ ] `loader.py`: CSV + JSON read/write (`read_team_rows`, `save_teams_json`, `load_teams_json`)
-- [ ] `dugout/matches.py`: `load_match(path)`
-- [ ] `dugout/api.py`: `/health`, `/players` (+ filters), `/players/{id}` (404), `POST /teams` (201/400/404/422), `/teams/{id}` (404), `GET /teams`
-- [ ] `main.py` reports all six bad teams from CSV and JSON without crashing
-- [ ] Data pack copied: `bad_teams.csv`, `bad_teams.json`, `good_teams.json`, `matches/match_01..04.json`
+- [x] `dugout/errors.py`: `DugoutError`, `PlayerNotFoundError`, `InvalidTeamError`
+- [x] `models.find_player`, `FantasyTeam.validate()`, JSON `to_dict`/`from_dict`
+- [x] `loader.py`: CSV + JSON read/write (`read_team_rows`, `save_teams_json`, `load_teams_json`)
+- [x] `dugout/matches.py`: `load_match(path)`
+- [x] `dugout/api.py`: `/health`, `/players` (+ filters), `/players/{id}` (404), `POST /teams` (201/400/404/422), `/teams/{id}` (404), `GET /teams`
+- [x] `main.py` reports all six bad teams from CSV and JSON without crashing
+- [x] Data pack copied: `bad_teams.csv`, `bad_teams.json`, `good_teams.json`, `matches/match_01..04.json`
 
 Part B
 
-- [ ] B1 own endpoint (choose `GET /franchises` with counts), visible in `/docs`
-- [ ] B2 two invented illegal teams with exact API replies in `my_bad_teams.md`
-- [ ] B3 screenshot of `/docs` showing own endpoint (needs user/browser - see notes)
-- [ ] B4 README setup section: venv, `pip install -r requirements.txt`, `uvicorn dugout.api:app`
-- [ ] `requirements.txt`; `.gitignore` includes `.venv/` and `data/teams.json`
+- [x] B1 own endpoint (choose `GET /franchises` with counts), visible in `/docs`
+- [x] B2 two invented illegal teams with exact API replies in `my_bad_teams.md`
+- [ ] B3 screenshot of /docs showing own endpoint (capture from fresh clone)
+- [x] B4 README setup section: venv, `pip install -r requirements.txt`, `uvicorn dugout.api:app`
+- [x] `requirements.txt`; `.gitignore` includes `.venv/` and `data/teams.json`
 
 ## Week 3
 
