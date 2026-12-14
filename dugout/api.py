@@ -8,20 +8,25 @@ from pydantic import BaseModel, Field
 
 from dugout.errors import InvalidTeamError, PlayerNotFoundError
 from dugout.loader import load_players, load_teams_json, save_teams_json
+from dugout.matches import load_match
 from dugout.models import FantasyTeam
+from dugout.points import team_match_points, team_season_points
 from dugout.rules import MAX_CREDITS
+from dugout.tally import player_roles
 
 PLAYERS_CSV = "data/players.csv"
 TEAMS_JSON = "data/teams.json"
 
 app = FastAPI(
     title="Dugout API",
-    version="2.0",
-    description="Browse the PSL player pool and register fantasy teams.",
+    version="3.0",
+    description="Browse the PSL player pool, register teams and score a season.",
 )
 
 # Loaded once, when the server starts, not on every request
 players = load_players(PLAYERS_CSV)
+SEASON = [load_match(f"data/matches/match_{number:02d}.json") for number in range(1, 13)]
+ROLES = player_roles(players)
 
 # Registered teams: team id -> FantasyTeam
 teams = {}
@@ -167,3 +172,26 @@ def get_team(team_id: int):
             status_code=404, detail=f"No team registered with id {team_id}"
         )
     return team_details(team_id, teams[team_id])
+
+
+@app.get("/teams/{team_id}/points")
+def get_team_points(team_id: int):
+    """Return one registered team's season total and latest-match breakdown."""
+
+    if team_id not in teams:
+        raise HTTPException(
+            status_code=404, detail=f"No team registered with id {team_id}"
+        )
+
+    team = teams[team_id]
+    scored = team_season_points(team, SEASON, ROLES)
+    latest = team_match_points(team, SEASON[-1], ROLES)
+    return {
+        "team_id": team_id,
+        "team_name": team.team_name,
+        "owner": team.owner,
+        "matches_played": len(SEASON),
+        "total_points": scored["total"],
+        "per_match": scored["per_match"],
+        "players": latest["players"],
+    }
